@@ -4,7 +4,8 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 HERE = Path(__file__).parent
 def load_css(theme="green"):
-    ns = {}; exec(open(HERE / f"base_css_{'navy' if theme=='navy' else 'green'}.py").read(), ns); return ns["CSS"]
+    name = theme if theme in ("navy", "tanya") else "green"
+    ns = {}; exec(open(HERE / f"base_css_{name}.py").read(), ns); return ns["CSS"]
 HANDLE = "@ukkaasyah.abdurrahman"
 
 class Deck:
